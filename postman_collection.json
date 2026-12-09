@@ -1,0 +1,43 @@
+{
+  "info": {
+    "name": "Blog Generation Agent",
+    "description": "Requests for the LangGraph blog agent. Start the server with `uv run blog-agent` first.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://127.0.0.1:8000" }
+  ],
+  "item": [
+    {
+      "name": "Health check",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/health"
+      }
+    },
+    {
+      "name": "Create blog (English)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/blogs",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"topic\": \"How vector databases power RAG applications\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Create blog (French, via Translation Agent)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/blogs",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"topic\": \"How vector databases power RAG applications\",\n  \"language\": \"french\"\n}"
+        }
+      }
+    }
+  ]
+}
